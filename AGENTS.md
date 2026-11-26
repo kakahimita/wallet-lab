@@ -28,6 +28,15 @@ pnpm build    # tsc --noEmit
 - SQLite via better-sqlite3, then Postgres 16 via Docker Compose.
 - NestJS from the HTTP layer step on.
 
+## Git workflow
+
+- `main` is always green. Run `pnpm test && pnpm build` before merging.
+- One short-lived branch per task: `feat/<task>`, `fix/<topic>`, `chore/<topic>`.
+- Open a PR to `main`, review your own diff, then squash merge and delete the
+  branch.
+- Tag milestones: `v0.1.0` when the portfolio minimum ships.
+- Reference solution branches `ref/NN` stay local and are never pushed.
+
 ## Conventions
 
 - Money is an integer number of cents; reject floats and fractional values.
