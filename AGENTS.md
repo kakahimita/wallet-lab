@@ -33,7 +33,7 @@ pnpm build    # tsc --noEmit
 - `main` is always green. Run `pnpm test && pnpm build` before merging.
 - One short-lived branch per task: `feat/<task>`, `fix/<topic>`, `chore/<topic>`.
 - Open a PR to `main`, review your own diff, then squash merge and delete the
-  branch.
+  branch. PR descriptions follow `.github/PULL_REQUEST_TEMPLATE.md`.
 - Tag milestones: `v0.1.0` when the portfolio minimum ships.
 - Reference solution branches `ref/NN` stay local and are never pushed.
 
