@@ -1,16 +1,26 @@
 import { createServer } from 'node:http';
+import { handleRequest } from './router';
 
-const port = Number(process.env.PORT ?? 3000);
+export type RunningServer = {
+    port: number;
+    close(): Promise<void>;
+};
 
-const server = createServer((req, res) => {
+export async function startServer(opts: { port?: number } = {}): Promise<RunningServer> {
+    const server = createServer((req, res) => void handleRequest(req, res));
 
-    console.log(req.method, req.url);
+    await new Promise<void>((resolve) => {
+        server.listen(opts.port ?? Number(process.env.PORT ?? 3000), () => resolve());
+    });
 
-    res.writeHead(200, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ status: 'ok' }));
-});
+    const address = server.address();
+    const port = typeof address === 'object' && address ? address.port : 0;
 
-server.listen(port, () => {
-    console.log(`listening on http://localhost:${port}`);
-});
-
+    return {
+        port,
+        close: () =>
+            new Promise<void>((resolve,reject) => {
+                server.close((error) => (error ? reject(error) : resolve()));
+            }),
+    };
+}
